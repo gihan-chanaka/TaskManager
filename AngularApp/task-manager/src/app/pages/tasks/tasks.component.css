@@ -1,0 +1,33 @@
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto; 
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.task-list-container {
+  flex: 2;
+  height: 100%;
+  overflow: auto;
+}
+
+.task-form-container {
+  flex: 1;
+  height: 100%;
+}

@@ -1,0 +1,81 @@
+<div class="controls">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>Search...</mat-label>
+    <input matInput [(ngModel)]="search" (ngModelChange)="refresh()">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="status" (selectionChange)="refresh()">
+      <mat-option value="all">All</mat-option>
+      <mat-option value="open">Open</mat-option>
+      <mat-option value="done">Completed</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Sort By</mat-label>
+    <mat-select [(ngModel)]="sort" (selectionChange)="refresh()">
+      <mat-option value="createdAt">Created</mat-option>
+      <mat-option value="title">Title</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Direction</mat-label>
+    <mat-select [(ngModel)]="dir" (selectionChange)="refresh()">
+      <mat-option value="desc">Desc</mat-option>
+      <mat-option value="asc">Asc</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<mat-divider></mat-divider>
+
+<div *ngIf="loading" class="loading-indicator">
+  <mat-spinner [diameter]="24"></mat-spinner>
+  <span>Loading...</span>
+</div>
+
+<mat-error *ngIf="msg">{{ msg }}</mat-error>
+
+<table mat-table [dataSource]="tasks" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="isCompleted">
+    <th mat-header-cell *matHeaderCellDef> Completed </th>
+    <td mat-cell *matCellDef="let t">
+      <mat-checkbox [checked]="t.isCompleted" (change)="toggle(t)" color="primary"></mat-checkbox>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Title </th>   
+    <td mat-cell *matCellDef="let t"> {{ t.title }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="description">
+    <th mat-header-cell *matHeaderCellDef> Description </th>
+    <td mat-cell *matCellDef="let t"> {{ t.description }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="createdAt">
+    <th mat-header-cell *matHeaderCellDef> Created </th>
+    <td mat-cell *matCellDef="let t"> {{ t.createdAt | date:'short' }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let t">
+      <button mat-icon-button color="primary" (click)="onEdit(t)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="remove(t.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="['isCompleted','title','description','createdAt','actions']"></tr>
+  <tr mat-row *matRowDef="let row; columns: ['isCompleted','title','description','createdAt','actions']"></tr>
+</table>

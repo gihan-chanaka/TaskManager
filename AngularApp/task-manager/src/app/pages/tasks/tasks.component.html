@@ -1,0 +1,27 @@
+<div class="main-container">
+  <mat-toolbar color="primary">
+    <span>Task Manager</span>
+    <span class="toolbar-spacer"></span>
+    <div class="user-info">
+      <span>Welcome, {{ username }}</span>
+      <button mat-icon-button (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <div class="content">
+    <mat-card class="task-list-container">
+      <mat-card-header>
+        <mat-card-title><h2>My Tasks</h2></mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <app-task-list #taskList (edit)="selectedTask = $event"></app-task-list>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="task-form-container">
+      <app-task-form (saved)="onSaved($event, taskList)" [task]="selectedTask"></app-task-form>
+    </div>
+  </div>
+</div>
